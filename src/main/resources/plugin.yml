@@ -1,0 +1,30 @@
+name: FunRTP
+version: 1.0.0
+main: de.funsmp.funrtp.Main
+api-version: '26.4'
+author: FunSMP
+description: Configurable random teleportation for FunSMP
+commands:
+  rtp:
+    description: Opens the FunSMP RTP menu
+    usage: /rtp
+    permission: funrtp.use
+permissions:
+  funrtp.use:
+    default: true
+  funrtp.world.overworld:
+    default: true
+  funrtp.world.nether:
+    default: true
+  funrtp.world.end:
+    default: true
+  funrtp.bypass.cooldown:
+    default: op
+  funrtp.admin:
+    default: op
+    children:
+      funrtp.use: true
+      funrtp.bypass.cooldown: true
+      funrtp.world.overworld: true
+      funrtp.world.nether: true
+      funrtp.world.end: true
