@@ -20,6 +20,7 @@ gui:
         - "<gray>Entdecke einen zufälligen Ort im End."
         - "<dark_gray>Radius: <white><min>-<max></white>"
 messages:
+  players-only: "<red>Dieser Befehl kann nur von Spielern verwendet werden.</red>"
   no-permission: "<red>Dazu hast du keine Berechtigung.</red>"
   disabled: "<red>Du kannst diese Dimension noch nicht betreten!</red>"
   world-missing: "<red>Diese Welt ist momentan nicht verfügbar.</red>"
