@@ -1,0 +1,54 @@
+gui:
+  title: "FunSMP | RTP"
+  items:
+    overworld:
+      material: GRASS_BLOCK
+      name: "<green>Overworld</green>"
+      lore:
+        - "<gray>Teleportiere dich an einen zufälligen Ort."
+        - "<dark_gray>Radius: <white><min>-<max></white>"
+    nether:
+      material: NETHERRACK
+      name: "<red>Nether</red>"
+      lore:
+        - "<gray>Reise an einen zufälligen Ort im Nether."
+        - "<dark_gray>Radius: <white><min>-<max></white>"
+    end:
+      material: END_STONE
+      name: "<light_purple>End</light_purple>"
+      lore:
+        - "<gray>Entdecke einen zufälligen Ort im End."
+        - "<dark_gray>Radius: <white><min>-<max></white>"
+messages:
+  no-permission: "<red>Dazu hast du keine Berechtigung.</red>"
+  disabled: "<red>Du kannst diese Dimension noch nicht betreten!</red>"
+  world-missing: "<red>Diese Welt ist momentan nicht verfügbar.</red>"
+  cooldown: "<red>Du musst noch <seconds> Sekunden warten.</red>"
+  searching: "<gray>Suche einen sicheren Ort...</gray>"
+  success: "<green>Du wirst teleportiert!</green>"
+  failed: "<red>Es konnte kein sicherer Ort gefunden werden. Bitte versuche es erneut.</red>"
+  already-searching: "<red>Dein RTP wird bereits verarbeitet.</red>"
+  item-disabled: "<red>Derzeit deaktiviert</red>"
+  item-permission: "<red>Keine Berechtigung</red>"
+cooldown-seconds: 60
+max-attempts: 50
+sounds:
+  open: "UI_BUTTON_CLICK"
+  success: "ENTITY_ENDERMAN_TELEPORT"
+  failure: "BLOCK_NOTE_BLOCK_BASS"
+worlds:
+  overworld:
+    enabled: true
+    world: "world"
+    min-radius: 500
+    max-radius: 5000
+  nether:
+    enabled: true
+    world: "world_nether"
+    min-radius: 100
+    max-radius: 2000
+  end:
+    enabled: false
+    world: "world_the_end"
+    min-radius: 100
+    max-radius: 2000
