@@ -99,7 +99,14 @@ public final class RTPTeleportManager {
         for (int attempt = 0; attempt < config.maxAttempts(); attempt++) {
             // Uniform distribution over the area of a circle, rather than clustering at its centre.
             double angle = random.nextDouble(0.0, Math.PI * 2.0);
-            double radius = Math.sqrt(random.nextDouble((double) min * min, (double) max * max + 1.0));
+            double radius;
+            if (min == max) {
+                radius = min;
+            } else {
+                double minSquared = (double) min * min;
+                double maxSquared = (double) max * max;
+                radius = Math.sqrt(random.nextDouble(minSquared, maxSquared));
+            }
             int x = (int) Math.round(Math.cos(angle) * radius);
             int z = (int) Math.round(Math.sin(angle) * radius);
 
