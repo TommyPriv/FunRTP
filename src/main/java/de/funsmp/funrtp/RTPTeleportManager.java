@@ -110,25 +110,49 @@ public final class RTPTeleportManager {
             int x = (int) Math.round(Math.cos(angle) * radius);
             int z = (int) Math.round(Math.sin(angle) * radius);
 
+            if (dimension.equals("nether")) {
+                Location netherCandidate = findNetherSafe(world, x, z);
+                if (netherCandidate != null) return netherCandidate;
+                continue;
+            }
+
             int y = world.getHighestBlockYAt(x, z);
-            if (y <= world.getMinHeight() || y + 2 >= world.getMaxHeight()) continue;
-
-            Location candidate = new Location(world, x + 0.5, y + 1.0, z + 0.5);
-            if (!world.getWorldBorder().isInside(candidate)) continue;
-
-            Block floor = world.getBlockAt(x, y, z);
-            Block feet = world.getBlockAt(x, y + 1, z);
-            Block head = world.getBlockAt(x, y + 2, z);
-
-            if (!floor.getType().isSolid() || floor.isLiquid()) continue;
-            if (!feet.isPassable() || !head.isPassable()) continue;
-            if (feet.isLiquid() || head.isLiquid()) continue;
-            if (dangerous(floor.getType()) || dangerous(feet.getType()) || dangerous(head.getType())) continue;
-            if (floor.getType().name().contains("LEAVES")) continue;
-
-            return candidate;
+            Location candidate = safeCandidate(world, x, y, z);
+            if (candidate != null) return candidate;
         }
         return null;
+    }
+
+    /**
+     * Nether's highest block is commonly the bedrock roof (around Y=127).
+     * Never use getHighestBlockYAt there; search the playable interior instead.
+     */
+    private Location findNetherSafe(World world, int x, int z) {
+        int highestPlayableY = Math.min(world.getMaxHeight() - 8, 120);
+        int lowestPlayableY = Math.max(world.getMinHeight() + 4, 32);
+        for (int y = highestPlayableY; y >= lowestPlayableY; y--) {
+            Block floor = world.getBlockAt(x, y, z);
+            if (floor.getType() == Material.BEDROCK) continue;
+            Location candidate = safeCandidate(world, x, y, z);
+            if (candidate != null) return candidate;
+        }
+        return null;
+    }
+
+    private Location safeCandidate(World world, int x, int y, int z) {
+        if (y <= world.getMinHeight() || y + 2 >= world.getMaxHeight()) return null;
+        Location candidate = new Location(world, x + 0.5, y + 1.0, z + 0.5);
+        if (!world.getWorldBorder().isInside(candidate)) return null;
+
+        Block floor = world.getBlockAt(x, y, z);
+        Block feet = world.getBlockAt(x, y + 1, z);
+        Block head = world.getBlockAt(x, y + 2, z);
+        if (!floor.getType().isSolid() || floor.isLiquid() || floor.getType() == Material.BEDROCK) return null;
+        if (!feet.isPassable() || !head.isPassable()) return null;
+        if (feet.isLiquid() || head.isLiquid()) return null;
+        if (dangerous(floor.getType()) || dangerous(feet.getType()) || dangerous(head.getType())) return null;
+        if (floor.getType().name().contains("LEAVES")) return null;
+        return candidate;
     }
 
     private boolean dangerous(Material material) {
